@@ -1,0 +1,26 @@
+#!/bin/bash
+
+create(){
+	file_count=0
+        for file in *; do
+                echo "$(ls -l $file)" >> ../.div/$cur_dir.txt
+		echo "$(ls -l $file)"
+                ((file_count++))
+        done
+        echo "No. of files/directories identified : $file_count"
+}
+cur_dir="$(basename $PWD)"
+if [ ! -d "../.div" ]; then
+	mkdir -p "../.div"
+	echo -e 'New Directory Created for div.\nLoading details...'
+	create
+else
+	echo "Checking for previous storing..."
+	if [ ! -d "../.div/$cur_dir.txt" ]; then
+		echo "Previous storing found. Checking integrity..."
+		cat ../.div/$cur_dir.txt
+	else
+		echo "Previous storing not found. Creating new storing file"
+		create
+	fi
+fi
