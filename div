@@ -1,10 +1,8 @@
 #!/bin/bash
-
 create(){
 	file_count=0
         for file in *; do
                 echo "$(ls -l $file)" >> ../.div/$cur_dir.txt
-		echo "$(ls -l $file)"
                 ((file_count++))
         done
         echo "No. of files/directories identified : $file_count"
@@ -17,8 +15,10 @@ if [ ! -d "../.div" ]; then
 else
 	echo "Checking for previous storing..."
 	if [ ! -d "../.div/$cur_dir.txt" ]; then
-		echo "Previous storing found. Checking integrity..."
-		cat ../.div/$cur_dir.txt
+		echo "Previous storing found."
+		cp ../.div/$cur_dir.txt ../.div/$cur_dir.tmp
+		create
+		div_ver.py "../.div/$cur_dir.tmp" "../.div/$cur_dir.txt"
 	else
 		echo "Previous storing not found. Creating new storing file"
 		create
