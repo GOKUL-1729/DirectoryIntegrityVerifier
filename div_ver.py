@@ -10,10 +10,10 @@ def verify(old_file,new_file):
             data_2 = F2.read()
 
     if data_1 == data_2:
-            print("HOLA!THE GIVEN FILE REMAINS UNCHANGED!\nNO CHANGE!")
+        print("NO CHANGES ENCOUNTERED!")
 
     else:
-            print("HOLY MOLY!SOMETHING IS FISHY WITH THE FILE DATA!\nFILE HAS BEEN MODIFIED!")
+            print("DIRECTORY HAS UNDERGONE SOME CHANGES!")
 
 if __name__ == "__main__":
     verify(sys.argv[1],sys.argv[2])
