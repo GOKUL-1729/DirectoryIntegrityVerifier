@@ -2,7 +2,10 @@
 create(){
 	file_count=0
         for file in *; do
-                echo "$(ls -l $file)" >> ../.div/$cur_dir.txt
+		detail=$(ls -l $file)
+		sha=$(sha256sum $file)
+		hash=$(create.py $sha)
+                echo "$detail $hash" >> ../.div/$cur_dir.txt
                 ((file_count++))
         done
         echo "No. of files/directories identified : $file_count"
