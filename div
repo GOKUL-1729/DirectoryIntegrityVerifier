@@ -2,7 +2,7 @@
 create(){
 	file_count=0
         for file in *; do
-		detail=$(ls -l $file)
+		detail=$(ls -li $file)
 		sha=$(sha256sum $file)
 		hash=$(create.py $sha)
                 echo "$detail $hash" >> ../.div/$cur_dir.txt
@@ -19,9 +19,11 @@ else
 	echo "Checking for previous storing..."
 	if [ ! -d "../.div/$cur_dir.txt" ]; then
 		echo "Previous storing found."
-		cp ../.div/$cur_dir.txt ../.div/$cur_dir.tmp
+		mv ../.div/$cur_dir.txt ../.div/$cur_dir.tmp
 		create
-		div_ver.py "../.div/$cur_dir.tmp" "../.div/$cur_dir.txt"
+		differ=$(diff "../.div/$cur_dir.tmp" "../.div/$cur_dir.txt")
+		call.py $differ
+		rm "../.div/$cur_dir.tmp"
 	else
 		echo "Previous storing not found. Creating new storing file"
 		create
